@@ -13,5 +13,7 @@ namespace Elek.Infrastructure.Persistence.StoredProcedures.Entities
         public string Apellido { get; set; } = null!;
         public int IdEscuela { get; set; }
         public Guid Uuid { get; set; }
+        public string NombreEscuela { get; set; } = null!;
+        public Guid UuidEscuela { get; set; }
     }
 }
