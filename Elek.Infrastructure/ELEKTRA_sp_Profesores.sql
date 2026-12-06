@@ -33,8 +33,8 @@ BEGIN
 
 		SELECT
 			P.*,
-			E.Nombre,
-			E.UUID
+			E.Nombre AS NombreEscuela,
+			E.UUID AS UuidEscuela
 		FROM Profesores P
 		JOIN Escuelas E ON P.IdEscuela = E.Id
 		WHERE P.Id = (SELECT IdProfesor FROM @TablaTemporal)
@@ -44,8 +44,8 @@ BEGIN
 	BEGIN
 		SELECT
 			P.*,
-			E.Nombre,
-			E.UUID
+			E.Nombre AS NombreEscuela,
+			E.UUID AS UuidEscuela
 		FROM Profesores P
 		JOIN Escuelas E ON P.IdEscuela = E.Id
 	END
