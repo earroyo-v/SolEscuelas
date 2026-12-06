@@ -24,14 +24,30 @@ BEGIN
 		BEGIN			
 			THROW 50003, 'La Escuela ingresada no existe', 3;
 		END
+		DECLARE @TablaTemporal TABLE (
+			IdProfesor INT
+		);
 		INSERT INTO Profesores(Nombre,Apellido,IdEscuela,UUID) 
-		OUTPUT INSERTED.*
+		OUTPUT INSERTED.Id INTO @TablaTemporal
 		VALUES (@Nombre,@Apellido,@IdEscuela,@UUID)
+
+		SELECT
+			P.*,
+			E.Nombre,
+			E.UUID
+		FROM Profesores P
+		JOIN Escuelas E ON P.IdEscuela = E.Id
+		WHERE P.Id = (SELECT IdProfesor FROM @TablaTemporal)
 	END
 
 	ELSE IF @Accion = 'GET_ALL'
 	BEGIN
-		SELECT*FROM Profesores
+		SELECT
+			P.*,
+			E.Nombre,
+			E.UUID
+		FROM Profesores P
+		JOIN Escuelas E ON P.IdEscuela = E.Id
 	END
 
 	ELSE IF @Accion = 'GET_UUID'
