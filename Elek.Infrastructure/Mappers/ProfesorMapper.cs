@@ -1,4 +1,5 @@
-﻿using Elek.Application.Services.Profesores.DTO;
+﻿using Elek.Application.Services.Escuelas.DTO;
+using Elek.Application.Services.Profesores.DTO;
 using Elek.Domain.Domain;
 using Elek.Infrastructure.Persistence.StoredProcedures.Entities;
 using System;
@@ -18,13 +19,18 @@ namespace Elek.Infrastructure.Mappers
                 Id = profesor.Id,
                 Nombre = profesor.Nombre,
                 Apellido = profesor.Apellido,
-                IdEscuela = profesor.IdEscuela,
-                Uuid = profesor.Uuid
+                //IdEscuela = profesor.IdEscuela,
+                Uuid = profesor.Uuid,
+                escuela = new EscuelaDTO()
+                {
+                    Id = profesor.IdEscuela,
+                    // Add other properties of EscuelaDTO if needed
+                }
             };
         }
         public static Profesor ToDomain(this ProfesorDTO profesorDTO)
         {
-            return new Profesor(profesorDTO.Id, profesorDTO.Nombre, profesorDTO.Apellido, profesorDTO.IdEscuela, profesorDTO.Uuid);
+            return new Profesor(profesorDTO.Id, profesorDTO.Nombre, profesorDTO.Apellido, profesorDTO.escuela!.Id, profesorDTO.Uuid);
         }
         public static ProfesorDTO ToDTO(this ProfesorSP profesorSP)
         {
@@ -33,8 +39,13 @@ namespace Elek.Infrastructure.Mappers
                 Id = profesorSP.Id,
                 Nombre = profesorSP.Nombre,
                 Apellido = profesorSP.Apellido,
-                IdEscuela = profesorSP.IdEscuela,
-                Uuid = profesorSP.Uuid
+                //IdEscuela = profesorSP.IdEscuela,
+                Uuid = profesorSP.Uuid,
+                escuela = new EscuelaDTO()
+                {
+                    Nombre = profesorSP.NombreEscuela,
+                    UUID = profesorSP.UuidEscuela
+                }
             };
         }
     }

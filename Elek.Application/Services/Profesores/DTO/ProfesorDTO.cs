@@ -12,7 +12,7 @@ namespace Elek.Application.Services.Profesores.DTO
         public int Id { get; set; }
         public string Nombre { get; set; } = null!;
         public string Apellido { get; set; } = null!;
-        public int IdEscuela { get; set; }
+        //public int IdEscuela { get; set; }
         public Guid Uuid { get; set; }
         public EscuelaDTO? escuela { get; set; }
     }
