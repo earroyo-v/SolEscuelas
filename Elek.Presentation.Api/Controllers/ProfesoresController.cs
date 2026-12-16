@@ -25,7 +25,9 @@ namespace Elek.Presentation.Api.Controllers
         {
             try
             {
-                return Ok(await _profesorService.ObtenProfesores());
+                var profesor = await _profesorService.ObtenProfesores();
+                List<ProfesorResponse> profesorResponse = profesor.Select(p => (ProfesorResponse)p).ToList();
+                return Ok(profesorResponse);
             }
             catch (Exception)
             {
@@ -40,7 +42,8 @@ namespace Elek.Presentation.Api.Controllers
         {
             try
             {
-                return Ok(await _profesorService.ObtenProfesor(uuid));
+                ProfesorResponse profesorResponse = await _profesorService.ObtenProfesor(uuid);
+                return Ok(profesorResponse);
             }
             catch (KeyNotFoundException ex)
             {
@@ -60,7 +63,8 @@ namespace Elek.Presentation.Api.Controllers
             try
             {
                 ProfesorDTO profesorDTO = profesorRequest;
-                return Created("", await _profesorService.CrearProfesor(profesorDTO));
+                ProfesorResponse profesorResponse = await _profesorService.CrearProfesor(profesorDTO);
+                return Created("", profesorResponse);
             }
             catch (ArgumentException ex)
             {
@@ -107,7 +111,8 @@ namespace Elek.Presentation.Api.Controllers
                 }
                 ProfesorDTO profesorDTO = profesorRequest;
                 profesorDTO.Uuid = uuid; // Ensure the UUID is set from the route parameter
-                return Ok(await _profesorService.ActualizaProfesor(profesorDTO));
+                ProfesorResponse profesorResponse = await _profesorService.ActualizaProfesor(profesorDTO);
+                return Ok(profesorResponse);
             }
             catch (ArgumentException ex)
             {
