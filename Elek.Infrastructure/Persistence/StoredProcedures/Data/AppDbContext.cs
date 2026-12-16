@@ -9,5 +9,6 @@ namespace Elek.Infrastructure.Persistence.Data
     {
         public virtual DbSet<EscuelaSP> EscuelasSP { get; set; } = null!;
         public virtual DbSet<ProfesorSP> ProfesoresSP { get; set; } = null!;
+        public virtual DbSet<AlumnoSP> AlumnosSP { get; set; } = null!;
     }
 }
