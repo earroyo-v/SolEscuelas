@@ -9,6 +9,9 @@ CREATE PROCEDURE sp_Profesores_CRUD
 AS
 BEGIN
 	SET NOCOUNT ON;
+	DECLARE @TablaTemporal TABLE (
+			IdProfesor INT
+		);
 	IF @Accion = 'INSERT'
 	BEGIN
 		IF @Nombre = ''
@@ -24,9 +27,7 @@ BEGIN
 		BEGIN			
 			THROW 50003, 'La Escuela ingresada no existe', 3;
 		END
-		DECLARE @TablaTemporal TABLE (
-			IdProfesor INT
-		);
+		
 		INSERT INTO Profesores(Nombre,Apellido,IdEscuela,UUID) 
 		OUTPUT INSERTED.Id INTO @TablaTemporal
 		VALUES (@Nombre,@Apellido,@IdEscuela,@UUID)
@@ -52,7 +53,13 @@ BEGIN
 
 	ELSE IF @Accion = 'GET_UUID'
 	BEGIN
-		SELECT*FROM Profesores WHERE UUID = @UUID
+		SELECT
+			P.*,
+			E.Nombre AS NombreEscuela,
+			E.UUID AS UuidEscuela
+		FROM Profesores P
+		JOIN Escuelas E ON P.IdEscuela = E.Id
+		WHERE P.UUID = @UUID
 	END
 
 	ELSE IF @Accion = 'GET_CUSTOM'
@@ -84,9 +91,18 @@ BEGIN
 		BEGIN			
 			THROW 50003, 'La Escuela ingresada no existe', 3;
 		END
+
 		UPDATE Profesores SET Nombre = @Nombre, Apellido = @Apellido, IdEscuela = @IdEscuela
-		OUTPUT INSERTED.*
+		OUTPUT INSERTED.Id INTO @TablaTemporal
 		WHERE UUID = @UUID
+
+		SELECT
+			P.*,
+			E.Nombre AS NombreEscuela,
+			E.UUID AS UuidEscuela
+		FROM Profesores P
+		JOIN Escuelas E ON P.IdEscuela = E.Id
+		WHERE P.Id = (SELECT IdProfesor FROM @TablaTemporal)
 	END
 
 	ELSE IF @Accion = 'UPDATE_NAME'
