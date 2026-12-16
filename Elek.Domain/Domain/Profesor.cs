@@ -63,5 +63,41 @@ namespace Elek.Domain.Domain
             Apellido = newApellido;
             IdEscuela = newIdEscuela;
         }
+        public void ActualizarNombre(string newNombre)
+        {
+            if (string.IsNullOrWhiteSpace(newNombre))
+            {
+                throw new InvalidOperationException("El nombre no puede estar vacío.");
+            }
+            if (newNombre == Nombre)
+            {
+                throw new InvalidOperationException("No se realizaron cambios en el profesor.");
+            }
+            Nombre = newNombre;
+        }
+        public void ActualizarApellido(string newApellido)
+        {
+            if (string.IsNullOrWhiteSpace(newApellido))
+            {
+                throw new InvalidOperationException("El apellido no puede estar vacío.");
+            }
+            if (newApellido == Apellido)
+            {
+                throw new InvalidOperationException("No se realizaron cambios en el profesor.");
+            }
+            Apellido = newApellido;
+        }
+        public void ActualizarEscuela(int newIdEscuela)
+        {
+            if (newIdEscuela <= 0)
+            {
+                throw new InvalidOperationException("El ID de la escuela no puede ser menor o igual a cero.");
+            }
+            if (newIdEscuela == IdEscuela)
+            {
+                throw new InvalidOperationException("No se realizaron cambios en el profesor.");
+            }
+            IdEscuela = newIdEscuela;
+        }
     }
 }
