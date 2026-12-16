@@ -15,6 +15,7 @@ namespace Elek.Application.Services.Profesores
         public Task<ProfesorDTO> ActualizaProfesor(ProfesorDTO profesorDTO);
         public Task<ProfesorDTO> ActualizaNombreProfesor(ProfesorDTO profesorDTO);
         public Task<ProfesorDTO> ActualizaApellidoProfesor(ProfesorDTO profesorDTO);
+        public Task<ProfesorDTO> ActualizaEscuelaProfesor(ProfesorDTO profesorDTO);
         public Task<ProfesorDTO> EliminaProfesor(Guid UUID);
     }
 }
