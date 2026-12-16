@@ -43,9 +43,10 @@ namespace Elek.Infrastructure.Mappers
                 Uuid = profesorSP.Uuid,
                 escuela = new EscuelaDTO()
                 {
+                    Id = profesorSP.IdEscuela,
                     Nombre = profesorSP.NombreEscuela,
                     UUID = profesorSP.UuidEscuela
-                }
+                } ?? new EscuelaDTO()
             };
         }
     }

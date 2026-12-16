@@ -17,6 +17,7 @@ namespace Elek.Application.Repositories
         public Task<ProfesorDTO> Update(Profesor user);
         public Task<ProfesorDTO> UpdateName(Profesor user);
         public Task<ProfesorDTO> UpdateApellido(Profesor user);
+        public Task<ProfesorDTO> UpdateEscuela(Profesor user);
         public Task<ProfesorDTO> Delete(Guid UUID);
     }
 }

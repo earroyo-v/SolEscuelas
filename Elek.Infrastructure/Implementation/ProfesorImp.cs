@@ -131,5 +131,21 @@ namespace Elek.Infrastructure.Implementation
 
             return profesor?.ToDTO()!;
         }
+        public async Task<ProfesorDTO> UpdateEscuela(Profesor user)
+        {
+            var profesores = await _context.ProfesoresSP
+            .FromSqlInterpolated($@"
+                    EXECUTE dbo.sp_Profesores_CRUD
+                    @Accion = {"UPDATE_ESC"},
+                    @IdEscuela = {user.IdEscuela},
+                    @UUID = {user.Uuid}
+                ")
+            .AsNoTracking()
+            .ToListAsync();
+
+            var profesor = profesores.FirstOrDefault();
+
+            return profesor?.ToDTO()!;
+        }
     }
 }
