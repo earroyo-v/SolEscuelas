@@ -64,10 +64,16 @@ BEGIN
 
 	ELSE IF @Accion = 'GET_CUSTOM'
 	BEGIN
-		SELECT*FROM Profesores WHERE 
-		(@Nombre IS NOT NULL AND @Nombre <> '' AND Nombre LIKE '%' + @Nombre + '%')
+		SELECT
+			P.*,
+			E.Nombre AS NombreEscuela,
+			E.UUID AS UuidEscuela
+		FROM Profesores P
+		JOIN Escuelas E ON P.IdEscuela = E.Id
+		WHERE 
+		(@Nombre IS NOT NULL AND @Nombre <> '' AND P.Nombre LIKE '%' + @Nombre + '%')
 		OR
-		(@Apellido IS NOT NULL AND @Apellido <> '' AND Apellido LIKE '%' + @Apellido + '%');
+		(@Apellido IS NOT NULL AND @Apellido <> '' AND P.Apellido LIKE '%' + @Apellido + '%');
 	END
 
 	ELSE IF @Accion = 'UPDATE'
@@ -116,9 +122,18 @@ BEGIN
 		BEGIN			
 			THROW 50001, 'El Nombre no puede estar vacio', 2;
 		END
+		
 		UPDATE Profesores SET Nombre = @Nombre 
-		OUTPUT INSERTED.*
+		OUTPUT INSERTED.Id INTO @TablaTemporal
 		WHERE UUID = @UUID
+
+		SELECT
+			P.*,
+			E.Nombre AS NombreEscuela,
+			E.UUID AS UuidEscuela
+		FROM Profesores P
+		JOIN Escuelas E ON P.IdEscuela = E.Id
+		WHERE P.Id = (SELECT IdProfesor FROM @TablaTemporal)
 	END
 
 	ELSE IF @Accion = 'UPDATE_SUB'
@@ -134,8 +149,16 @@ BEGIN
 		END
 
 		UPDATE Profesores SET Apellido = @Apellido 
-		OUTPUT INSERTED.*
+		OUTPUT INSERTED.Id INTO @TablaTemporal
 		WHERE UUID = @UUID
+
+		SELECT
+			P.*,
+			E.Nombre AS NombreEscuela,
+			E.UUID AS UuidEscuela
+		FROM Profesores P
+		JOIN Escuelas E ON P.IdEscuela = E.Id
+		WHERE P.Id = (SELECT IdProfesor FROM @TablaTemporal)
 	END
 
 	ELSE IF @Accion = 'UPDATE_ESC'
@@ -151,8 +174,16 @@ BEGIN
 		END
 
 		UPDATE Profesores SET IdEscuela = @IdEscuela 
-		OUTPUT INSERTED.*
+		OUTPUT INSERTED.Id INTO @TablaTemporal
 		WHERE UUID = @UUID
+
+		SELECT
+			P.*,
+			E.Nombre AS NombreEscuela,
+			E.UUID AS UuidEscuela
+		FROM Profesores P
+		JOIN Escuelas E ON P.IdEscuela = E.Id
+		WHERE P.Id = (SELECT IdProfesor FROM @TablaTemporal)
 	END
 
 	ELSE IF @Accion = 'DELETE'
@@ -161,9 +192,26 @@ BEGIN
 		BEGIN
 			THROW 50002, 'No existe el profesor', 1;			
 		END
-		DELETE FROM Profesores 
-		OUTPUT DELETED.*
+		DECLARE @TablaTemporalDelete TABLE (
+			Id INT,
+			Nombre VARCHAR(50),
+			Apellido VARCHAR(50),
+			IdEscuela INT,
+			UUID UNIQUEIDENTIFIER
+		);
+
+		DELETE FROM Profesores
+		OUTPUT
+			DELETED.* 
+		INTO @TablaTemporalDelete
 		WHERE UUID = @UUID;
+
+		SELECT
+			P.*,
+			E.Nombre AS NombreEscuela,
+			E.UUID AS UuidEscuela
+		FROM @TablaTemporalDelete P
+		JOIN Escuelas E ON P.IdEscuela = E.Id;
 	END
 
 	ELSE
