@@ -142,7 +142,7 @@ namespace Elek.Presentation.Api.Controllers
                 return StatusCode(500, "An error occurred while updating the school.");
             }
         }
-        /*
+
         // PATCH api/<ProfesoresController>/5
         [HttpPatch("name/{uuid}")]
         public async Task<IActionResult> PatchName(Guid uuid, [FromBody] string nombre)
@@ -157,12 +157,13 @@ namespace Elek.Presentation.Api.Controllers
                 {
                     return BadRequest("nombre is required.");
                 }
-                EscuelaDTO escuelaDTO = new EscuelaDTO
+                ProfesorDTO profesorDTO = new ProfesorDTO
                 {
                     Nombre = nombre,
                     Uuid = uuid
                 };
-                return Ok(await _profesorService.ActualizaNombreProfesor(escuelaDTO));
+                ProfesorResponse profesorResponse = await _profesorService.ActualizaNombreProfesor(profesorDTO);
+                return Ok(profesorResponse);
             }
             catch (ArgumentException ex)
             {
@@ -193,8 +194,8 @@ namespace Elek.Presentation.Api.Controllers
             }
         }
         // PATCH api/<ProfesoresController>/5
-        [HttpPatch("description/{uuid}")]
-        public async Task<IActionResult> PatchDescription(Guid uuid, [FromBody] string description)
+        [HttpPatch("lastName/{uuid}")]
+        public async Task<IActionResult> PatchDescription(Guid uuid, [FromBody] string apellido)
         {
             try
             {
@@ -202,16 +203,17 @@ namespace Elek.Presentation.Api.Controllers
                 {
                     return BadRequest("Invalid UUID provided.");
                 }
-                if (description == null)
+                if (apellido == null)
                 {
                     return BadRequest("description is required.");
                 }
-                EscuelaDTO escuelaDTO = new EscuelaDTO
+                ProfesorDTO profesorDTO = new ProfesorDTO
                 {
-                    Descripcion = description,
+                    Apellido = apellido,
                     Uuid = uuid
                 };
-                return Ok(await _profesorService.ActualizaDescripcionProfesor(escuelaDTO));
+                ProfesorResponse profesorResponse = await _profesorService.ActualizaApellidoProfesor(profesorDTO);
+                return Ok(profesorResponse);
             }
             catch (ArgumentException ex)
             {
@@ -240,7 +242,58 @@ namespace Elek.Presentation.Api.Controllers
                 // Log the exception (you can use a logging framework here)
                 return StatusCode(500, "An error occurred while updating the school.");
             }
-        }*/
+        }
+        // PATCH api/<ProfesoresController>/5
+        [HttpPatch("escuela/{uuid}")]
+        public async Task<IActionResult> PatchEscuela(Guid uuid, [FromBody] Guid uuidEscuela)
+        {
+            try
+            {
+                if (uuid == Guid.Empty)
+                {
+                    return BadRequest("Invalid UUID provided.");
+                }
+                if (uuidEscuela == Guid.Empty)
+                {
+                    return BadRequest("description is required.");
+                }
+                ProfesorDTO profesorDTO = new ProfesorDTO
+                {
+                    Uuid = uuid,
+                    escuela = new EscuelaDTO { UUID = uuidEscuela }
+                };
+
+                ProfesorResponse profesorResponse = await _profesorService.ActualizaEscuelaProfesor(profesorDTO);
+                return Ok(profesorResponse);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(new
+                {
+                    ex.Message
+                });
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(new { message = ex.Message });
+            }
+            catch (SqlException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return Conflict(new
+                {
+                    ex.Message
+                });
+            }
+            catch (Exception)
+            {
+                // Log the exception (you can use a logging framework here)
+                return StatusCode(500, "An error occurred while updating the school.");
+            }
+        }
 
         // DELETE api/<ProfesoresController>/5
         [HttpDelete("{uuid}")]
@@ -252,7 +305,8 @@ namespace Elek.Presentation.Api.Controllers
                 {
                     return BadRequest("Invalid UUID provided.");
                 }
-                return Ok(await _profesorService.EliminaProfesor(uuid));
+                ProfesorResponse profesorResponse = await _profesorService.EliminaProfesor(uuid);
+                return Ok(profesorResponse);
             }
             catch (SqlException ex) when (ex.Number == 50003)
             {
