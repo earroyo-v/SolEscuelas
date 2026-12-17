@@ -28,6 +28,7 @@ namespace Elek.Infrastructure.Implementation
                     @Accion = {"INSERT"},
                     @Nombre = {user.Nombre},
                     @Apellido = {user.Apellido},
+                    @FechaNacimiento = {user.FechaNacimiento},
                     @IdEscuela = {user.IdEscuela},
                     @UUID = {user.Uuid}
                 ")
@@ -90,6 +91,7 @@ namespace Elek.Infrastructure.Implementation
                     @Accion = {"UPDATE"},
                     @Nombre = {user.Nombre},
                     @Apellido = {user.Apellido},
+                    @FechaNacimiento = {user.FechaNacimiento},
                     @IdEscuela = {user.IdEscuela},
                     @UUID = {user.Uuid}
                 ")

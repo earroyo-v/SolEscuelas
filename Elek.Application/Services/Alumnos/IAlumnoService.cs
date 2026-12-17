@@ -16,6 +16,7 @@ namespace Elek.Application.Services.Alumnos
         public Task<AlumnoDTO> ActualizaAlumno(AlumnoDTO alumnoDTO);
         public Task<AlumnoDTO> ActualizaNombreAlumno(AlumnoDTO alumnoDTO);
         public Task<AlumnoDTO> ActualizaApellidoAlumno(AlumnoDTO alumnoDTO);
+        public Task<AlumnoDTO> ActualizaFechaNacimientoAlumno(AlumnoDTO alumnoDTO);
         public Task<AlumnoDTO> ActualizaEscuelaAlumno(AlumnoDTO alumnoDTO);
         public Task<AlumnoDTO> EliminaAlumno(Guid UUID);
     }
