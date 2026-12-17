@@ -4,6 +4,7 @@ using Elek.Application.Services.Escuelas;
 using Elek.Infrastructure.Implementation;
 using Elek.Infrastructure.Persistence.Data;
 using Microsoft.EntityFrameworkCore;
+using Elek.Application.Services.Alumnos;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +16,8 @@ builder.Services.AddScoped<IEscuelaService, EscuelaService>();
 builder.Services.AddScoped<IEscuelaRepository, EscuelaImp>();
 builder.Services.AddScoped<IProfesorService, ProfesorService>();
 builder.Services.AddScoped<IProfesorRepository, ProfesorImp>();
+builder.Services.AddScoped<IAlumnoService, AlumnoService>();
+builder.Services.AddScoped<IAlumnoRepository, AlumnoImp>();
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
